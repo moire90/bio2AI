@@ -4,14 +4,6 @@ A practical beginner guide for medical students to set up an AI coding environme
 
 ---
 
-## Instructor
-
-**Sin-Hua Moi**
-Assistant Professor, Graduate Institute of Clinical Medicine, College of Medicine
-Kaohsiung Medical University
-
----
-
 ## Who this is for
 
 - Medical students with little or no coding background
