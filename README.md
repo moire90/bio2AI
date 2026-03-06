@@ -1,19 +1,29 @@
-# OpenCode + Oh My OpenCode Course (WSL2 Ubuntu + Anaconda)
+# OpenCode + Oh My OpenCode Course
 
-A practical beginner guide for medical students to set up an AI coding environment on Windows using WSL2 Ubuntu, Anaconda, OpenCode, and Oh My OpenCode (OmO).
+A practical beginner guide for medical students to set up an AI coding environment on **Windows (WSL2 Ubuntu)** or **macOS**, using Anaconda, OpenCode, and Oh My OpenCode (OmO).
+
+---
+
+## Instructor
+
+**Sin-Hua Moi**
+Assistant Professor, Graduate Institute of Clinical Medicine, College of Medicine
+Kaohsiung Medical University
+
+---
 
 ## Who this is for
 
 - Medical students with little or no coding background
-- Windows users who want a reliable Linux-based coding workflow
+- Windows and macOS users who want a reliable coding workflow powered by AI agents
 - Learners who want AI agents to help automate coding tasks
 
 ## Learning outcomes
 
 By the end, you will be able to:
 
-1. Install Ubuntu on WSL2
-2. Set up Anaconda in WSL2
+1. Set up a Linux-based terminal environment (WSL2 on Windows or native Terminal on macOS)
+2. Set up Anaconda in your environment
 3. Install and verify OpenCode
 4. Install and configure Oh My OpenCode
 5. Authenticate Claude/OpenAI/Google providers
@@ -23,18 +33,21 @@ By the end, you will be able to:
 
 ## 0) Prerequisites
 
-- Windows 11 (or Windows 10 with WSL2 support)
-- Stable internet connection
-- Admin access on your laptop
 - Active subscriptions:
   - Claude Pro/Max
   - ChatGPT Plus
   - Google AI Pro
 - A GitHub account
+- Stable internet connection
+- Admin access on your laptop
 
 ---
 
-## 1) Install WSL2 + Ubuntu (Windows PowerShell as Administrator)
+# Part A — Windows Setup (WSL2 Ubuntu)
+
+## A-1) Install WSL2 + Ubuntu
+
+Open **PowerShell as Administrator** and run:
 
 ```powershell
 wsl --install -d Ubuntu
@@ -53,16 +66,16 @@ You should see Ubuntu with version `2`.
 
 ---
 
-## 2) First Ubuntu setup (inside WSL terminal)
+## A-2) First Ubuntu setup (inside WSL terminal)
 
-Open Ubuntu and run:
+Open Ubuntu from the Start Menu and run:
 
 ```bash
 sudo apt update && sudo apt upgrade -y
 sudo apt install -y curl wget git build-essential unzip ca-certificates
 ```
 
-Check tools:
+Verify:
 
 ```bash
 git --version
@@ -71,23 +84,21 @@ curl --version
 
 ---
 
-## 3) Install Anaconda (or Miniconda) in WSL2
-
-### Option A (recommended): Miniconda
+## A-3) Install Miniconda in WSL2
 
 ```bash
 wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh
 bash Miniconda3-latest-Linux-x86_64.sh
 ```
 
-Accept defaults, then reload shell:
+Accept all defaults. Then reload your shell:
 
 ```bash
 source ~/.bashrc
 conda --version
 ```
 
-### Create course environment
+Create the course environment:
 
 ```bash
 conda create -n opencode-course python=3.11 -y
@@ -97,7 +108,7 @@ python --version
 
 ---
 
-## 4) Install Node.js + npm (required for npx)
+## A-4) Install Node.js + npm (WSL2)
 
 ```bash
 sudo apt install -y nodejs npm
@@ -105,11 +116,18 @@ node -v
 npm -v
 ```
 
-If versions are too old, install newer Node LTS with nvm.
+If versions are too old (Node < 18), install via nvm:
+
+```bash
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.7/install.sh | bash
+source ~/.bashrc
+nvm install --lts
+node -v
+```
 
 ---
 
-## 5) Install Bun (recommended by OmO docs)
+## A-5) Install Bun (WSL2)
 
 ```bash
 curl -fsSL https://bun.sh/install | bash
@@ -119,9 +137,9 @@ bun --version
 
 ---
 
-## 6) Install OpenCode
+## A-6) Install OpenCode (WSL2)
 
-Follow official docs: https://opencode.ai/docs
+Follow the official docs: https://opencode.ai/docs
 
 After install, verify:
 
@@ -129,11 +147,108 @@ After install, verify:
 opencode --version
 ```
 
-Target: modern version (1.0.150+ or newer).
+Target: version 1.0.150 or newer.
 
 ---
 
-## 7) Install Oh My OpenCode (OmO)
+# Part B — macOS Setup
+
+## B-1) Install Homebrew (if not installed)
+
+Open **Terminal** and run:
+
+```bash
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+```
+
+Follow the on-screen instructions. Then verify:
+
+```bash
+brew --version
+```
+
+---
+
+## B-2) Install base tools (macOS)
+
+```bash
+brew install git curl wget
+git --version
+curl --version
+```
+
+---
+
+## B-3) Install Miniconda (macOS)
+
+**Apple Silicon (M1/M2/M3):**
+
+```bash
+wget https://repo.anaconda.com/miniconda/Miniconda3-latest-MacOSX-arm64.sh
+bash Miniconda3-latest-MacOSX-arm64.sh
+```
+
+**Intel Mac:**
+
+```bash
+wget https://repo.anaconda.com/miniconda/Miniconda3-latest-MacOSX-x86_64.sh
+bash Miniconda3-latest-MacOSX-x86_64.sh
+```
+
+Accept all defaults. Then reload your shell:
+
+```bash
+source ~/.zshrc
+conda --version
+```
+
+Create the course environment:
+
+```bash
+conda create -n opencode-course python=3.11 -y
+conda activate opencode-course
+python --version
+```
+
+---
+
+## B-4) Install Node.js + npm (macOS)
+
+```bash
+brew install node
+node -v
+npm -v
+```
+
+---
+
+## B-5) Install Bun (macOS)
+
+```bash
+curl -fsSL https://bun.sh/install | bash
+source ~/.zshrc
+bun --version
+```
+
+---
+
+## B-6) Install OpenCode (macOS)
+
+Follow the official docs: https://opencode.ai/docs
+
+After install, verify:
+
+```bash
+opencode --version
+```
+
+Target: version 1.0.150 or newer.
+
+---
+
+# Part C — Oh My OpenCode (All Platforms)
+
+## C-1) Install Oh My OpenCode
 
 For Claude + OpenAI + Gemini users:
 
@@ -150,12 +265,12 @@ npm install oh-my-opencode
 
 Expected result:
 
-- `~/.config/opencode/opencode.json` updated
-- `~/.config/opencode/oh-my-opencode.json` created
+- `~/.config/opencode/opencode.json` updated with plugin and provider config
+- `~/.config/opencode/oh-my-opencode.json` created with agent model assignments
 
 ---
 
-## 8) Authenticate model providers
+## C-2) Authenticate model providers
 
 Run:
 
@@ -163,17 +278,17 @@ Run:
 opencode auth login
 ```
 
-Authenticate each provider:
+Authenticate each provider one at a time:
 
-- Anthropic (Claude Pro/Max)
-- OpenAI (ChatGPT Plus)
-- Google (Gemini / Antigravity OAuth)
+- **Anthropic** → Claude Pro/Max → complete OAuth in browser
+- **OpenAI** → ChatGPT Plus → complete OAuth in browser
+- **Google** → Gemini / Antigravity OAuth → complete OAuth in browser
 
-Complete one provider at a time and confirm success before moving on.
+Confirm each provider succeeds before moving to the next.
 
 ---
 
-## 9) Verify setup
+## C-3) Verify setup
 
 ```bash
 opencode --version
@@ -182,62 +297,55 @@ opencode
 
 Inside OpenCode, run a small test prompt:
 
-- Create a Python script that calculates BMI and explains categories.
+```
+Create a Python script that calculates BMI and explains categories.
+```
+
+If it responds correctly, your environment is ready.
 
 ---
 
-## 10) Use OmO efficiently
+## C-4) Use OmO efficiently
 
 ### A) Use the magic keyword
 
-Include `ulw` (or `ultrawork`) in prompts to trigger stronger orchestration behavior.
+Include `ulw` (or `ultrawork`) in any prompt to trigger full multi-agent orchestration.
 
-Example:
-
-- `ulw Build a CLI BMI calculator with unit tests and README.`
+```
+ulw Build a CLI BMI calculator with unit tests and README.
+```
 
 ### B) Use planner mode for complex tasks
 
 - Press `Tab` to enter Prometheus planner mode
-- Let it produce a plan
-- Run `/start-work` to execute with orchestration
+- Let it produce a structured plan
+- Run `/start-work` to execute with full orchestration
 
-### C) Prompt style that works best
+### C) Prompt structure that works best
 
-Use this structure:
+Use this pattern for best results:
 
-1. Goal
-2. Constraints
-3. Deliverables
-4. Verification
+1. **Goal** — what you want built
+2. **Constraints** — language, libraries, style
+3. **Deliverables** — tests, docs, CLI, etc.
+4. **Verification** — how to confirm it works
 
 Example:
 
-- `ulw Build a flashcard app for anatomy revision in Python. Use SQLite, include tests, and write user instructions.`
+```
+ulw Build a flashcard app for anatomy revision in Python.
+Use SQLite, include unit tests, and write user instructions in README.
+```
 
 ### D) Keep context clean
 
-- Work inside one project folder
-- Keep tasks focused
-- Ask for incremental commits and summaries
+- Work inside one project folder per task
+- Keep prompts focused on one goal at a time
+- Ask for incremental commits and summaries after each milestone
 
 ---
 
-## 11) Practice exercises for medical students
-
-1. BMI Tool
-   - Input: height, weight
-   - Output: BMI + category + caution note
-2. Drug Dose Helper (educational only)
-   - Weight-based dosage calculator with clear warnings
-3. Exam Revision Generator
-   - Convert notes into Q and A flashcards
-4. Clinical Case Summarizer
-   - Summarize text into SOAP format (non-diagnostic, educational)
-
----
-
-## 12) Troubleshooting
+## C-5) Troubleshooting
 
 ### `oh-my-opencode: not found`
 
@@ -249,32 +357,44 @@ npm install oh-my-opencode
 ### `opencode` command not found
 
 - Re-open terminal
+- Re-run shell init:
+  - WSL2/Linux: `source ~/.bashrc`
+  - macOS: `source ~/.zshrc`
 - Check install path from OpenCode docs
-- Re-run shell init (`source ~/.bashrc`)
 
 ### Auth issues
 
 - Re-run `opencode auth login`
-- Confirm browser OAuth completed
+- Confirm browser OAuth completed fully
 - Retry provider-by-provider
 
-### WSL networking issues
+### WSL networking issues (Windows only)
+
+Run in PowerShell as Administrator:
 
 ```powershell
 wsl --update
 wsl --shutdown
 ```
 
+Then reopen Ubuntu.
+
+### macOS permission issues
+
+```bash
+sudo chown -R $(whoami) /usr/local/lib/node_modules
+```
+
 ---
 
-## 13) Safety and ethics note
+## C-6) Safety and ethics note
 
-This setup is for education and productivity, not clinical diagnosis.
-Always verify outputs manually, especially for health-related content.
+This setup is for **education and productivity only**, not clinical diagnosis.
+Always verify AI-generated outputs manually, especially for health-related content.
 
 ---
 
-## 14) Quick start (1 minute)
+## Quick start (1 minute)
 
 ```bash
 conda activate opencode-course
@@ -283,4 +403,12 @@ opencode
 
 Then prompt:
 
-- `ulw Create a study planner for my physiology exam this month.`
+```
+ulw Create a study planner for my physiology exam this month.
+```
+
+---
+
+## License
+
+This course is licensed under the [MIT License](LICENSE).
