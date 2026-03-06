@@ -25,9 +25,9 @@ By the end, you will be able to:
 1. Set up a Linux-based terminal environment (WSL2 on Windows or native Terminal on macOS)
 2. Set up Anaconda in your environment
 3. Install and verify OpenCode
-4. Install and configure Oh My OpenCode
-5. Authenticate Claude/OpenAI/Google providers
-6. Use OmO efficiently with `ulw` and planner mode
+4. Authenticate AI provider accounts (Claude, OpenAI, Gemini)
+5. Use OpenCode to write, debug, and explain bioinformatics code
+6. (Optional) Install Oh My OpenCode for advanced multi-agent features
 
 ---
 
@@ -246,9 +246,11 @@ Target: version 1.0.150 or newer.
 
 ---
 
-# Part C — Oh My OpenCode (All Platforms)
+# Part C — Oh My OpenCode (Optional, Advanced)
 
-## C-1) Install Oh My OpenCode
+> This section is optional. Skip it if you are new to AI coding assistants. You can add OmO later after you are comfortable with OpenCode basics.
+
+## C-1) Install Oh My OpenCode (Optional)
 
 For Claude + OpenAI + Gemini users:
 
@@ -305,43 +307,33 @@ If it responds correctly, your environment is ready.
 
 ---
 
-## C-4) Use OmO efficiently
+## C-4) Getting Started with OpenCode
 
-### A) Use the magic keyword
+### Writing Effective Prompts
 
-Include `ulw` (or `ultrawork`) in any prompt to trigger full multi-agent orchestration.
+OpenCode responds to natural language. For best results:
 
-```
-ulw Build a CLI BMI calculator with unit tests and README.
-```
+1. **Be specific** — Tell OpenCode exactly what you want
+2. **Include context** — Mention file formats, tools, or constraints
+3. **Request verification** — Ask for tests or confirmation
 
-### B) Use planner mode for complex tasks
-
-- Press `Tab` to enter Prometheus planner mode
-- Let it produce a structured plan
-- Run `/start-work` to execute with full orchestration
-
-### C) Prompt structure that works best
-
-Use this pattern for best results:
-
-1. **Goal** — what you want built
-2. **Constraints** — language, libraries, style
-3. **Deliverables** — tests, docs, CLI, etc.
-4. **Verification** — how to confirm it works
-
-Example:
+Example prompts:
 
 ```
-ulw Build a flashcard app for anatomy revision in Python.
-Use SQLite, include unit tests, and write user instructions in README.
+Create a Python script that calculates BMI from height (cm) and weight (kg).
+Explain the result categories (underweight, normal, overweight, obese).
+
+Write a function to read a FASTQ file and count the number of sequences.
+
+Debug this Python code: [paste code]
 ```
 
-### D) Keep context clean
+### Tips for Beginners
 
-- Work inside one project folder per task
-- Keep prompts focused on one goal at a time
-- Ask for incremental commits and summaries after each milestone
+- Start with simple tasks and gradually increase complexity
+- Tell OpenCode to explain its reasoning
+- Ask for comments in the code to understand what it does
+- Request tests to verify correctness
 
 ---
 
@@ -394,18 +386,18 @@ Always verify AI-generated outputs manually, especially for health-related conte
 
 ---
 
-## Quick start (1 minute)
+## Quick start
 
 ```bash
-conda create -n bio2AI-course -y
-conda activate bio2AI-course
+conda activate opencode-course
 opencode
 ```
 
-Then prompt:
+Then type a prompt like:
 
 ```
-ulw Create a study planner for my physiology exam this month.
+Create a Python script that calculates BMI from height (cm) and weight (kg).
+Explain the result categories.
 ```
 
 ---

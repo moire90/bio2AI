@@ -103,7 +103,18 @@ install_opencode() {
 
 install_omo() {
     if ! command -v opencode &>/dev/null; then warn "Skipping OmO — OpenCode not found."; return; fi
-    step "Installing Oh My OpenCode..."
+    step "Oh My OpenCode (optional, for advanced users)..."
+    echo ""
+    echo "  OmO adds multi-agent orchestration features."
+    echo "  Recommended after you are comfortable with OpenCode basics."
+    echo ""
+    read -rp "  Install OmO now? (y/n): " install_omo
+    if [[ ! "$install_omo" =~ ^[Yy] ]]; then
+        info "Skipped OmO. You can add it later."
+        return
+    fi
+    echo ""
+    echo "  Which AI subscriptions do you have?"
     read -rp "  Claude Pro/Max? (y/n): " has_claude
     read -rp "  ChatGPT Plus?   (y/n): " has_openai
     read -rp "  Google AI Pro?  (y/n): " has_gemini
@@ -125,7 +136,7 @@ print_summary() {
     echo "    2. Activate env:   conda activate opencode-course"
     echo "    3. Authenticate:   opencode auth login"
     echo "    4. Start coding:   opencode"
-    echo "    5. Try:            ulw Create a hello world script"
+    echo "    5. Try:            opencode, then type a prompt like: Create a hello world Python script"
     echo "  Course: https://github.com/moire90/bio2AI"
     echo "============================================="
 }

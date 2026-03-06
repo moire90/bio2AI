@@ -12,7 +12,7 @@ Build a complete WGS analysis pipeline from raw FASTQ reads to variant calls in 
 - Process alignments with samtools (sort, index, markdup)
 - Call variants using GATK HaplotypeCaller
 - Filter and annotate variants
-- Use OmO planner mode to design reusable pipeline skills
+- Use OpenCode to help design and run pipeline scripts
 
 ---
 
@@ -65,26 +65,21 @@ FASTQ → QC → Alignment → Sort/Index → Mark Duplicates → BQSR → Varia
 
 ---
 
-## Agent Skills
-
-Reusable OmO agent skills for this pipeline are in the [`skills/`](skills/) directory.
-
----
-
 ## Pipeline Scripts
 
 Pipeline configuration and wrapper scripts are in the [`pipeline/`](pipeline/) directory.
 
 ---
 
-## Using OmO Planner Mode
+## Using OpenCode for This Pipeline
+
+You can use OpenCode to help write and debug pipeline scripts. Example prompts:
 
 ```
-# In OpenCode, press Tab to enter planner mode, then:
-Design an agent skill that runs BWA-MEM2 alignment on paired-end FASTQ files,
-sorts the output BAM, marks duplicates, and indexes the final BAM.
+Write a bash script that runs BWA-MEM2 alignment on paired-end FASTQ files,
+then sorts the output BAM and indexes it.
 Input: R1.fastq.gz, R2.fastq.gz, reference.fa
-Output: sample.dedup.sorted.bam + .bai index
+Output: sample.sorted.bam + .bai index
 ```
 
 ---

@@ -32,16 +32,16 @@ Sample datasets and download instructions are in the [data/](data/) directory.
 
 ---
 
-## How this course uses AI agents
+## How this course uses AI
 
-This course leverages [OpenCode](https://opencode.ai) with the [Oh My OpenCode](https://github.com/code-yeongyu/oh-my-opencode) plugin to provide AI-assisted bioinformatics workflows.
+This course uses [OpenCode](https://opencode.ai), an AI-powered coding assistant that supports multiple AI models (Claude, OpenAI, Gemini).
 
 Students will learn to:
 
-- Use `ulw` (ultrawork) mode for autonomous pipeline construction
-- Use **Planner mode** (Prometheus) to design agent skills for complex pipelines
-- Delegate sub-tasks to specialized AI agents (Oracle, Librarian, Explore)
-- Build reusable agent skills for repetitive bioinformatics tasks
+- Write effective prompts for bioinformatics tasks
+- Use AI to write, debug, and explain code
+- Build NGS analysis pipelines with AI assistance
+- (Optional) Add Oh My OpenCode for advanced multi-agent features later
 
 ---
 

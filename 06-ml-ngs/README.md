@@ -13,7 +13,7 @@ Apply machine learning techniques to genomic data from public repositories (TCGA
 - Build classification and regression models with scikit-learn
 - Evaluate models with cross-validation and ROC/AUC
 - Interpret results in a biological context
-- Use OmO agents to accelerate ML experimentation
+- Use OpenCode to help write and debug ML scripts
 
 ---
 
@@ -81,11 +81,12 @@ Jupyter notebooks for ML exercises are in the [`notebooks/`](notebooks/) directo
 
 ---
 
-## Using OmO for ML Experiments
+## Using OpenCode for ML
+
+You can use OpenCode to help write and debug ML scripts. Example prompts:
 
 ```
-# Example prompt in OpenCode:
-ulw Download TCGA-BRCA gene expression data, select top 500 most variable genes,
+Download TCGA-BRCA gene expression data from GDC, select top 500 most variable genes,
 build a Random Forest classifier to predict ER status (positive vs negative),
 evaluate with 5-fold CV, plot ROC curve, and list top 20 feature genes.
 ```

@@ -12,7 +12,7 @@ Build an RNA-seq analysis pipeline from FASTQ reads to gene-level quantification
 - Quantify gene expression with featureCounts or Salmon
 - Understand alignment-based vs alignment-free quantification
 - Generate count matrices for downstream analysis
-- Use OmO planner mode to design pipeline agent skills
+- Use OpenCode to help design and run pipeline scripts
 
 ---
 
@@ -66,23 +66,18 @@ FASTQ → QC → Alignment (STAR/HISAT2) → Quantification (featureCounts/Salmo
 
 ---
 
-## Agent Skills
-
-Reusable OmO agent skills for RNA-seq are in the [`skills/`](skills/) directory.
-
----
-
 ## Pipeline Scripts
 
 Pipeline configuration and wrapper scripts are in the [`pipeline/`](pipeline/) directory.
 
 ---
 
-## Using OmO Planner Mode
+## Using OpenCode for This Pipeline
+
+You can use OpenCode to help write and debug pipeline scripts. Example prompts:
 
 ```
-# In OpenCode, press Tab to enter planner mode, then:
-Design an agent skill that runs STAR 2-pass alignment on paired-end RNA-seq FASTQ,
+Write a bash script that runs STAR 2-pass alignment on paired-end RNA-seq FASTQ,
 then quantifies gene expression with featureCounts using the provided GTF.
 Input: R1.fastq.gz, R2.fastq.gz, genome_dir/, annotation.gtf
 Output: gene_counts.txt
