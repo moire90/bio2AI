@@ -1,6 +1,8 @@
-# OpenCode + Oh My OpenCode Course
+# bio2AI
 
-A practical beginner guide for medical students to set up an AI coding environment on **Windows (WSL2 Ubuntu)** or **macOS**, using Anaconda, OpenCode, and Oh My OpenCode (OmO).
+**From Biology to AI** — A hands-on bioinformatics course for medical students.
+
+Learn to set up an AI-powered coding environment, build NGS analysis pipelines with AI agent assistance, and apply machine learning to genomic data.
 
 ---
 
@@ -12,400 +14,46 @@ Kaohsiung Medical University
 
 ---
 
-## Who this is for
+## Course Modules
 
-- Medical students with little or no coding background
-- Windows and macOS users who want a reliable coding workflow powered by AI agents
-- Learners who want AI agents to help automate coding tasks
-
-## Learning outcomes
-
-By the end, you will be able to:
-
-1. Set up a Linux-based terminal environment (WSL2 on Windows or native Terminal on macOS)
-2. Set up Anaconda in your environment
-3. Install and verify OpenCode
-4. Install and configure Oh My OpenCode
-5. Authenticate Claude/OpenAI/Google providers
-6. Use OmO efficiently with `ulw` and planner mode
+| Module | Topic | Description |
+|---|---|---|
+| [01 — Installation](01-installation/) | Environment Setup | WSL2/macOS, Anaconda, OpenCode, Oh My OpenCode |
+| [02 — NGS Basics](02-ngs-basics/) | FASTQ and Quality Control | Read FASTQ files, run FastQC, understand NGS data |
+| [03 — WGS Pipeline](03-wgs-pipeline/) | Whole Genome Sequencing | FASTQ to alignment to variant calling to VCF |
+| [04 — RNA-seq Pipeline](04-rnaseq-pipeline/) | RNA Sequencing | FASTQ to alignment to quantification |
+| [05 — DEA and GSEA](05-dea-gsea/) | Differential Expression | DEA + GSEA2 analysis for RNA-seq results |
+| [06 — ML for NGS](06-ml-ngs/) | Machine Learning | ML applications on TCGA/CCLE genomic data |
 
 ---
 
-## 0) Prerequisites
-
-- Active subscriptions:
-  - Claude Pro/Max
-  - ChatGPT Plus
-  - Google AI Pro
-- A GitHub account
-- Stable internet connection
-- Admin access on your laptop
+## Data Resources
+Sample datasets and download instructions are in the [data/](data/) directory.
 
 ---
 
-# Part A — Windows Setup (WSL2 Ubuntu)
+## How this course uses AI agents
 
-## A-1) Install WSL2 + Ubuntu
+This course leverages [OpenCode](https://opencode.ai) with the [Oh My OpenCode](https://github.com/code-yeongyu/oh-my-opencode) plugin to provide AI-assisted bioinformatics workflows.
 
-Open **PowerShell as Administrator** and run:
+Students will learn to:
 
-```powershell
-wsl --install -d Ubuntu
-wsl --set-default-version 2
-```
-
-Restart your machine if prompted.
-
-Verify:
-
-```powershell
-wsl -l -v
-```
-
-You should see Ubuntu with version `2`.
+- Use `ulw` (ultrawork) mode for autonomous pipeline construction
+- Use **Planner mode** (Prometheus) to design agent skills for complex pipelines
+- Delegate sub-tasks to specialized AI agents (Oracle, Librarian, Explore)
+- Build reusable agent skills for repetitive bioinformatics tasks
 
 ---
 
-## A-2) First Ubuntu setup (inside WSL terminal)
-
-Open Ubuntu from the Start Menu and run:
+## Quick Start
 
 ```bash
-sudo apt update && sudo apt upgrade -y
-sudo apt install -y curl wget git build-essential unzip ca-certificates
+git clone https://github.com/moire90/bio2AI.git
+cd bio2AI
+bash 01-installation/install.sh
 ```
 
-Verify:
-
-```bash
-git --version
-curl --version
-```
-
----
-
-## A-3) Install Miniconda in WSL2
-
-```bash
-wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh
-bash Miniconda3-latest-Linux-x86_64.sh
-```
-
-Accept all defaults. Then reload your shell:
-
-```bash
-source ~/.bashrc
-conda --version
-```
-
-Create the course environment:
-
-```bash
-conda create -n opencode-course python=3.11 -y
-conda activate opencode-course
-python --version
-```
-
----
-
-## A-4) Install Node.js + npm (WSL2)
-
-```bash
-sudo apt install -y nodejs npm
-node -v
-npm -v
-```
-
-If versions are too old (Node < 18), install via nvm:
-
-```bash
-curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.7/install.sh | bash
-source ~/.bashrc
-nvm install --lts
-node -v
-```
-
----
-
-## A-5) Install Bun (WSL2)
-
-```bash
-curl -fsSL https://bun.sh/install | bash
-source ~/.bashrc
-bun --version
-```
-
----
-
-## A-6) Install OpenCode (WSL2)
-
-Follow the official docs: https://opencode.ai/docs
-
-After install, verify:
-
-```bash
-opencode --version
-```
-
-Target: version 1.0.150 or newer.
-
----
-
-# Part B — macOS Setup
-
-## B-1) Install Homebrew (if not installed)
-
-Open **Terminal** and run:
-
-```bash
-/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-```
-
-Follow the on-screen instructions. Then verify:
-
-```bash
-brew --version
-```
-
----
-
-## B-2) Install base tools (macOS)
-
-```bash
-brew install git curl wget
-git --version
-curl --version
-```
-
----
-
-## B-3) Install Miniconda (macOS)
-
-**Apple Silicon (M1/M2/M3):**
-
-```bash
-wget https://repo.anaconda.com/miniconda/Miniconda3-latest-MacOSX-arm64.sh
-bash Miniconda3-latest-MacOSX-arm64.sh
-```
-
-**Intel Mac:**
-
-```bash
-wget https://repo.anaconda.com/miniconda/Miniconda3-latest-MacOSX-x86_64.sh
-bash Miniconda3-latest-MacOSX-x86_64.sh
-```
-
-Accept all defaults. Then reload your shell:
-
-```bash
-source ~/.zshrc
-conda --version
-```
-
-Create the course environment:
-
-```bash
-conda create -n opencode-course python=3.11 -y
-conda activate opencode-course
-python --version
-```
-
----
-
-## B-4) Install Node.js + npm (macOS)
-
-```bash
-brew install node
-node -v
-npm -v
-```
-
----
-
-## B-5) Install Bun (macOS)
-
-```bash
-curl -fsSL https://bun.sh/install | bash
-source ~/.zshrc
-bun --version
-```
-
----
-
-## B-6) Install OpenCode (macOS)
-
-Follow the official docs: https://opencode.ai/docs
-
-After install, verify:
-
-```bash
-opencode --version
-```
-
-Target: version 1.0.150 or newer.
-
----
-
-# Part C — Oh My OpenCode (All Platforms)
-
-## C-1) Install Oh My OpenCode
-
-For Claude + OpenAI + Gemini users:
-
-```bash
-npx -y oh-my-opencode install --no-tui --claude=yes --gemini=yes --openai=yes --copilot=no
-```
-
-If `oh-my-opencode: not found`, use:
-
-```bash
-npm install oh-my-opencode
-./node_modules/.bin/oh-my-opencode install --no-tui --claude=yes --gemini=yes --openai=yes --copilot=no
-```
-
-Expected result:
-
-- `~/.config/opencode/opencode.json` updated with plugin and provider config
-- `~/.config/opencode/oh-my-opencode.json` created with agent model assignments
-
----
-
-## C-2) Authenticate model providers
-
-Run:
-
-```bash
-opencode auth login
-```
-
-Authenticate each provider one at a time:
-
-- **Anthropic** → Claude Pro/Max → complete OAuth in browser
-- **OpenAI** → ChatGPT Plus → complete OAuth in browser
-- **Google** → Gemini / Antigravity OAuth → complete OAuth in browser
-
-Confirm each provider succeeds before moving to the next.
-
----
-
-## C-3) Verify setup
-
-```bash
-opencode --version
-opencode
-```
-
-Inside OpenCode, run a small test prompt:
-
-```
-Create a Python script that calculates BMI and explains categories.
-```
-
-If it responds correctly, your environment is ready.
-
----
-
-## C-4) Use OmO efficiently
-
-### A) Use the magic keyword
-
-Include `ulw` (or `ultrawork`) in any prompt to trigger full multi-agent orchestration.
-
-```
-ulw Build a CLI BMI calculator with unit tests and README.
-```
-
-### B) Use planner mode for complex tasks
-
-- Press `Tab` to enter Prometheus planner mode
-- Let it produce a structured plan
-- Run `/start-work` to execute with full orchestration
-
-### C) Prompt structure that works best
-
-Use this pattern for best results:
-
-1. **Goal** — what you want built
-2. **Constraints** — language, libraries, style
-3. **Deliverables** — tests, docs, CLI, etc.
-4. **Verification** — how to confirm it works
-
-Example:
-
-```
-ulw Build a flashcard app for anatomy revision in Python.
-Use SQLite, include unit tests, and write user instructions in README.
-```
-
-### D) Keep context clean
-
-- Work inside one project folder per task
-- Keep prompts focused on one goal at a time
-- Ask for incremental commits and summaries after each milestone
-
----
-
-## C-5) Troubleshooting
-
-### `oh-my-opencode: not found`
-
-```bash
-npm install oh-my-opencode
-./node_modules/.bin/oh-my-opencode install --no-tui --claude=yes --gemini=yes --openai=yes --copilot=no
-```
-
-### `opencode` command not found
-
-- Re-open terminal
-- Re-run shell init:
-  - WSL2/Linux: `source ~/.bashrc`
-  - macOS: `source ~/.zshrc`
-- Check install path from OpenCode docs
-
-### Auth issues
-
-- Re-run `opencode auth login`
-- Confirm browser OAuth completed fully
-- Retry provider-by-provider
-
-### WSL networking issues (Windows only)
-
-Run in PowerShell as Administrator:
-
-```powershell
-wsl --update
-wsl --shutdown
-```
-
-Then reopen Ubuntu.
-
-### macOS permission issues
-
-```bash
-sudo chown -R $(whoami) /usr/local/lib/node_modules
-```
-
----
-
-## C-6) Safety and ethics note
-
-This setup is for **education and productivity only**, not clinical diagnosis.
-Always verify AI-generated outputs manually, especially for health-related content.
-
----
-
-## Quick start (1 minute)
-
-```bash
-conda activate opencode-course
-opencode
-```
-
-Then prompt:
-
-```
-ulw Create a study planner for my physiology exam this month.
-```
+Or follow the manual guide in [01-installation/README.md](01-installation/README.md).
 
 ---
 
