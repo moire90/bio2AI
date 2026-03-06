@@ -1,4 +1,4 @@
-# OpenCode + Oh My OpenCode Course
+# Installation for AI tools
 
 A practical beginner guide for medical students to set up an AI coding environment on **Windows (WSL2 Ubuntu)** or **macOS**, using Anaconda, OpenCode, and Oh My OpenCode (OmO).
 
