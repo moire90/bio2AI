@@ -33,13 +33,8 @@ By the end, you will be able to:
 
 ## 0) Prerequisites
 
-- Active subscriptions:
-  - Claude Pro/Max
-  - ChatGPT Plus
-  - Google AI Pro
-- A GitHub account
 - Stable internet connection
-- Admin access on your laptop
+- Admin access on your laptop or PC
 
 ---
 
