@@ -72,11 +72,6 @@ Perform differential expression analysis (DEA) on RNA-seq count data and identif
 | clusterProfiler | ORA and GSEA (R) | `conda install -c bioconda bioconductor-clusterprofiler` |
 | EnhancedVolcano | Volcano plots (R) | `conda install -c bioconda bioconductor-enhancedvolcano` |
 
----
-
-## Scripts
-
-Analysis scripts are in the [`scripts/`](scripts/) directory.
 
 ---
 
