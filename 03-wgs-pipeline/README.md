@@ -22,7 +22,8 @@ Build a complete WGS analysis pipeline from raw FASTQ reads to variant calls in 
 FASTQ -> QC -> Alignment -> Sort/Index -> Mark Duplicates -> BQSR -> Variant Calling -> Filtering -> Annotation -> Annotated VCF
 ```
 FASTQ → QC → Alignment → Sort/Index → Mark Duplicates → BQSR → Variant Calling → Filtering → VCF
-```
+
+---
 
 ### 1. Read Alignment
 
@@ -82,7 +83,7 @@ Pipeline configuration and wrapper scripts are in the [`pipeline/`](pipeline/) d
 
 ---
 
-## Using OpenCode for This Pipeline
+## Exercise: Using OpenCode for This Pipeline
 
 You can use OpenCode to help write and debug pipeline scripts. Example prompts:
 
@@ -91,6 +92,7 @@ Write a bash script that runs BWA-MEM2 alignment on paired-end FASTQ files,
 then sorts the output BAM and indexes it.
 Input: R1.fastq.gz, R2.fastq.gz, reference.fa
 Output: sample.sorted.bam + .bai index
+...
 ```
 
 ---
