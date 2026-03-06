@@ -35,7 +35,7 @@ Download the practice FASTQ files from the shared Google Drive:
 > **Source:** https://drive.google.com/drive/folders/1gNdORum5cLykZsI3XJKz0r5NrtyS16gY?usp=sharing
 
 **Instructions:**
-1. Click the link above (requires institutional email access)
+1. Click the link above (requires email access)
 2. Download the FASTQ files to your local `data/` directory
 3. Extract any compressed files (`gunzip *.gz`)
 
