@@ -94,8 +94,7 @@ List all FASTQ files, show their sizes, count the number of reads in each file,
 and provide a summary report including:
 1. File names and sizes
 2. Number of reads per file
-3. First read sequence and quality scores
-4. Any potential quality issues based on the data
+...
 ```
 
 **Or use Ultrawork mode for deeper analysis:**
@@ -118,7 +117,7 @@ identify any issues, and generate a comprehensive QC summary report.
 - fastp: adapter removal, quality trimming, length filtering
 - Before/after QC comparison
 
-### 7. Downloading Public Data
+### (Optional) 7. Downloading Public Data
 
 - Using SRA Toolkit (`fasterq-dump`)
 - Finding datasets on NCBI GEO / SRA
@@ -136,15 +135,11 @@ identify any issues, and generate a comprehensive QC summary report.
 
 ---
 
-## Demo Files
-
-Demo scripts are in the [`demo/`](demo/) directory.
-
----
-
 ## Exercises
 
-> *Coming soon*
+>  Using AI to Inspect FASTQ Files:
+1. Compare the quality scores of first and second read sequence 
+2. Check if any potential quality issues are found
 
 ---
 
