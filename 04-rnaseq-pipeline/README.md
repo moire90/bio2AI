@@ -66,12 +66,6 @@ FASTQ → QC → Alignment (STAR/HISAT2) → Quantification (featureCounts/Salmo
 
 ---
 
-## Pipeline Scripts
-
-Pipeline configuration and wrapper scripts are in the [`pipeline/`](pipeline/) directory.
-
----
-
 ## Exercise
 
 You can use OpenCode to help write and debug pipeline scripts. Example prompts:
