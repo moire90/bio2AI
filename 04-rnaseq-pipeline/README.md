@@ -72,7 +72,7 @@ Pipeline configuration and wrapper scripts are in the [`pipeline/`](pipeline/) d
 
 ---
 
-## Using OpenCode for This Pipeline
+## Exercise
 
 You can use OpenCode to help write and debug pipeline scripts. Example prompts:
 
