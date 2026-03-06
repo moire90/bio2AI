@@ -75,13 +75,7 @@ Apply machine learning techniques to genomic data from public repositories (TCGA
 
 ---
 
-## Notebooks
-
-Jupyter notebooks for ML exercises are in the [`notebooks/`](notebooks/) directory.
-
----
-
-## Using OpenCode for ML
+## Exercise
 
 You can use OpenCode to help write and debug ML scripts. Example prompts:
 
