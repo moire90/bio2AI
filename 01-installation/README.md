@@ -96,8 +96,8 @@ conda --version
 Create the course environment:
 
 ```bash
-conda create -n opencode-course python=3.11 -y
-conda activate opencode-course
+conda create -n bio2AI-course python=3.11 -y
+conda activate bio2AI-course
 python --version
 ```
 
@@ -200,8 +200,8 @@ conda --version
 Create the course environment:
 
 ```bash
-conda create -n opencode-course python=3.11 -y
-conda activate opencode-course
+conda create -n bio2AI-course python=3.11 -y
+conda activate bio2AI-course
 python --version
 ```
 
@@ -434,7 +434,7 @@ Always verify AI-generated outputs manually, especially for health-related conte
 ## Quick start
 
 ```bash
-conda activate opencode-course
+conda activate bio2AI-course
 opencode
 ```
 

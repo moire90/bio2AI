@@ -65,9 +65,9 @@ install_miniconda() {
 }
 
 create_conda_env() {
-    step "Creating conda environment: opencode-course..."
+    step "Creating conda environment: bio2AI-course..."
     eval "$("$HOME/miniconda3/bin/conda" shell.bash hook)" 2>/dev/null || true
-    conda create -n opencode-course python=3.11 -y -q
+    conda create -n bio2AI-course python=3.11 -y -q
     info "Conda environment 'bio2AI-course' created"
 }
 
@@ -133,7 +133,7 @@ print_summary() {
     echo "============================================="
     echo "  Next steps:"
     echo "    1. Reload shell:   source $SHELL_RC"
-    echo "    2. Activate env:   conda activate opencode-course"
+    echo "    2. Activate env:   conda activate bio2AI-course"
     echo "    3. Authenticate:   opencode auth login"
     echo "    4. Start coding:   opencode"
     echo "    5. Try:            opencode, then type a prompt like: Create a hello world Python script"

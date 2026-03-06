@@ -14,7 +14,7 @@ Small FASTQ files for practice:
 
 ```bash
 # Download a small paired-end WGS sample from SRA
-conda activate opencode-course
+conda activate bio2AI-course
 conda install -c bioconda sra-tools -y
 fasterq-dump SRR000001 --split-files -O data/
 ```
