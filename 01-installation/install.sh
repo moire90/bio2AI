@@ -68,7 +68,7 @@ create_conda_env() {
     step "Creating conda environment: opencode-course..."
     eval "$("$HOME/miniconda3/bin/conda" shell.bash hook)" 2>/dev/null || true
     conda create -n opencode-course python=3.11 -y -q
-    info "Conda environment 'opencode-course' created"
+    info "Conda environment 'bio2AI-course' created"
 }
 
 install_node() {
