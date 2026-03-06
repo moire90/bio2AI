@@ -79,11 +79,9 @@ FASTQ → QC → Alignment → Sort/Index → Mark Duplicates → BQSR → Varia
 
 ## Pipeline Scripts
 
-Pipeline configuration and wrapper scripts are in the [`pipeline/`](pipeline/) directory.
-
 ---
 
-## Exercise: Using OpenCode for This Pipeline
+## Exercise:
 
 You can use OpenCode to help write and debug pipeline scripts. Example prompts:
 
