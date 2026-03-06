@@ -24,8 +24,8 @@ By the end, you will be able to:
 
 1. Set up a Linux-based terminal environment (WSL2 on Windows or native Terminal on macOS)
 2. Set up Anaconda in your environment
-3. Install and verify OpenCode
-4. Authenticate AI provider accounts (Claude, OpenAI, Gemini)
+3. Install and verify OpenCode, use free models (MiniMax)
+4. Authenticate AI provider accounts (Claude, OpenAI, Gemini, Z.AI)
 5. Use OpenCode to write, debug, and explain bioinformatics code
 6. (Optional) Install Oh My OpenCode for advanced multi-agent features
 
