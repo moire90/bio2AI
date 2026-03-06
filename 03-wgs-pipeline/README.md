@@ -16,8 +16,10 @@ Build a complete WGS analysis pipeline from raw FASTQ reads to variant calls in 
 
 ---
 
-## Pipeline: FASTQ to VCF
+## Pipeline: FASTQ to Annotated VCF
 
+```
+FASTQ -> QC -> Alignment -> Sort/Index -> Mark Duplicates -> BQSR -> Variant Calling -> Filtering -> Annotation -> Annotated VCF
 ```
 FASTQ → QC → Alignment → Sort/Index → Mark Duplicates → BQSR → Variant Calling → Filtering → VCF
 ```
@@ -48,8 +50,17 @@ FASTQ → QC → Alignment → Sort/Index → Mark Duplicates → BQSR → Varia
 
 ### 5. Variant Annotation
 
-- SnpEff / ANNOVAR for functional annotation
-- ClinVar and dbSNP cross-reference
+- **Ensembl VEP (Variant Effect Predictor)** — primary annotation tool
+  - Predicts functional effects of variants on genes and proteins
+  - Provides consequence, SIFT, PolyPhen predictions
+  - Supports 1000s of species and 100M+ variants
+- Annotation sources:
+  - Ensembl Regulatory Build
+  - ClinVar (clinical significance)
+  - dbSNP (known variants)
+  - gnomAD (population frequencies)
+- VEP online vs local installation
+- Output formats: VCF, JSON, tab-delimited
 
 ---
 
@@ -61,7 +72,7 @@ FASTQ → QC → Alignment → Sort/Index → Mark Duplicates → BQSR → Varia
 | samtools | BAM processing | `conda install -c bioconda samtools` |
 | GATK | Variant calling | `conda install -c bioconda gatk4` |
 | bcftools | VCF manipulation | `conda install -c bioconda bcftools` |
-| SnpEff | Variant annotation | `conda install -c bioconda snpeff` |
+| Ensembl VEP | Variant annotation | `conda install -c bioconda ensembl-vep` |
 
 ---
 
@@ -89,3 +100,5 @@ Output: sample.sorted.bam + .bai index
 - [GATK Best Practices](https://gatk.broadinstitute.org/hc/en-us/sections/360007226651-Best-Practices-Workflows)
 - [BWA-MEM2 GitHub](https://github.com/bwa-mem2/bwa-mem2)
 - [samtools documentation](http://www.htslib.org/doc/samtools.html)
+- [Ensembl VEP documentation](https://www.ensembl.org/info/docs/tools/vep/index.html)
+- [VEP cache and plugins](https://www.ensembl.org/info/docs/tools/vep/script/vep_cache.html)
