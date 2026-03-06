@@ -309,6 +309,56 @@ If it responds correctly, your environment is ready.
 
 ## C-4) Getting Started with OpenCode
 
+### Understanding OpenCode Modes
+
+OpenCode works in different modes depending on how you want to work:
+
+| Mode | Description | How to Activate |
+|---|---|---|
+| **General** | Normal AI assistant — single prompt, single response | Just type a normal prompt |
+| **Ultrawork** | Full orchestration — parallel agents, deep exploration, relentless execution | Add `ulw` or `ultrawork` to your prompt |
+| **Plan** | Analysis only — no file changes, just planning | Press `Tab` during session |
+
+### Switching Between Modes
+
+#### General Mode (Default)
+
+Just prompt normally without any special keywords:
+
+```
+Create a Python script that calculates BMI.
+```
+
+#### Ultrawork Mode (For Complex Tasks)
+
+Add `ulw` or `ultrawork` to your prompt:
+
+```
+ulw Create a WGS pipeline script with BWA alignment and GATK variant calling
+```
+
+This triggers:
+- Parallel agent execution
+- Deep codebase exploration
+- Relentless execution until task is complete
+
+#### Plan Mode (For Analysis)
+
+Press `Tab` during a session to enter Plan mode:
+- AI can read and analyze files
+- Cannot write or edit files
+- Useful for creating plans before execution
+
+After planning, run `/start-work` to execute with full orchestration.
+
+### Quick Reference
+
+| Task Type | Recommended Mode |
+|---|---|
+| Simple code, quick fix | General (normal prompt) |
+| Complex pipeline, multi-file | Ultrawork (`ulw` prefix) |
+| Analyze code, create plan | Plan mode (press `Tab`) |
+
 ### Writing Effective Prompts
 
 OpenCode responds to natural language. For best results:
