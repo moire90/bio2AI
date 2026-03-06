@@ -10,14 +10,26 @@ This directory contains instructions for downloading sample datasets used in the
 
 ### For Module 02 (NGS Basics)
 
-Small FASTQ files for practice:
+Small FASTQ files for practice (RNA-seq sample):
 
 ```bash
-# Download a small paired-end WGS sample from SRA
+# Download from Google Drive (see below)
+# OR from SRA:
 conda activate bio2AI-course
 conda install -c bioconda sra-tools -y
 fasterq-dump SRR000001 --split-files -O data/
 ```
+
+**Practice Data (For Formal Students - RNA-seq Sample):**
+
+Download RNA-seq FASTQ files from the shared Google Drive:
+
+> **Source:** https://drive.google.com/drive/folders/1gNdORum5cLykZsI3XJKz0r5NrtyS16gY?usp=sharing
+
+Instructions:
+1. Click the link above (requires institutional email access)
+2. Download FASTQ files to your `data/` directory
+3. Extract: `gunzip *.gz`
 
 ### For Module 03 (WGS Pipeline)
 
@@ -53,21 +65,36 @@ wget https://ftp.broadinstitute.org/bundle/hg38/Mills_and_1000G_gold_standard.in
 vep_install --species homo_sapiens --release 110 --cache
 ```
 
-**Practice Data (For Formal Students):**
+**Practice Data (For Formal Students - Coming Soon):**
 
-Download WGS sample FASTQ files from the shared Google Drive:
+> **Status:** WGS sample data will be available soon. Please check back later or use the RNA-seq sample above for practice.
 
-> **Source:** https://drive.google.com/drive/folders/1gNdORum5cLykZsI3XJKz0r5NrtyS16gY?usp=sharing
+Alternatively, download a WGS sample from SRA:
 
-Instructions:
-1. Click the link above (requires institutional email access)
-2. Download FASTQ files to your `data/` directory
-3. Extract: `gunzip *.gz`
+```bash
+conda activate bio2AI-course
+conda install -c bioconda sra-tools -y
+# Example: NA12878 (Human)
+fasterq-dump SRR000001 --split-files -O data/
+```
 
 ### For Module 04 (RNA-seq Pipeline)
 
-- Reference transcriptome and GTF from Ensembl or GENCODE
-- Example RNA-seq dataset from GEO/SRA
+**Reference Transcriptome:**
+
+```bash
+# Download from Ensembl
+wget https://ftp.ensembl.org/pub/release-110/fasta/homo_sapiens/cdna/Homo_sapiens.GRCh38.cdna.all.fa.gz
+wget https://ftp.ensembl.org/pub/release-110/gtf/homo_sapiens/Homo_sapiens.GRCh38.110.gtf.gz
+```
+
+**Practice Data (For Formal Students - RNA-seq Sample):**
+
+Use the same Google Drive link as Module 02:
+
+> **Source:** https://drive.google.com/drive/folders/1gNdORum5cLykZsI3XJKz0r5NrtyS16gY?usp=sharing
+
+Or download from SRA:
 
 ### For Module 05 (DEA and GSEA)
 
