@@ -397,7 +397,8 @@ Always verify AI-generated outputs manually, especially for health-related conte
 ## Quick start (1 minute)
 
 ```bash
-conda activate opencode-course
+conda create -n  bio2AI-course -y
+conda activate bio2AI-course
 opencode
 ```
 
