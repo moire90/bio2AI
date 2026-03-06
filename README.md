@@ -8,9 +8,9 @@ Learn to set up an AI-powered coding environment, build NGS analysis pipelines w
 
 ## Instructor
 
-**Sin-Hua Moi**
-Assistant Professor, Graduate Institute of Clinical Medicine, College of Medicine
-Kaohsiung Medical University
+**Sin-Hua Moi** 
+, Assistant Professor, Graduate Institute of Clinical Medicine, College of Medicine
+Kaohsiung Medical University, Kaohsiung, Taiwan
 
 ---
 
