@@ -28,6 +28,7 @@ pnpm-debug.log*
 Thumbs.db
 .vscode/
 .idea/
+~$*.pptx
 
 # NGS data (large files — never commit)
 *.fastq
@@ -59,3 +60,7 @@ data/*.fastq*
 data/*.bam
 data/*.vcf*
 data/*.fa*
+
+# Local presentation assets (keep local, do not track)
+bio2AI_Course_Intro.pptx
+create_pptx.py
