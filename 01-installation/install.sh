@@ -96,9 +96,9 @@ choose_ai_cli() {
     echo ""
     read -rp "  Enter choice (1/2/3): " cli_choice
     case "$cli_choice" in
-        1) install_opencode ;;
-        2) install_gemini_cli ;;
-        3) install_claude_code ;;
+        1) SELECTED_CLI="opencode"; install_opencode ;;
+        2) SELECTED_CLI="gemini"; install_gemini_cli ;;
+        3) SELECTED_CLI="claude"; install_claude_code ;;
         *) warn "Invalid choice. You can install manually later. See: 01-installation/README.md" ;;
     esac
 }
@@ -106,16 +106,22 @@ choose_ai_cli() {
 install_opencode() {
     step "Installing OpenCode..."
     if command -v opencode &>/dev/null; then info "OpenCode already installed: $(opencode --version)"; return; fi
-    # Install Bun (prerequisite)
-    if ! command -v bun &>/dev/null; then
-        step "Installing Bun (prerequisite for OpenCode)..."
-        curl -fsSL https://bun.sh/install | bash
-        source "$SHELL_RC" 2>/dev/null || true
-        info "Bun installed"
-    else
-        info "Bun already installed: $(bun --version)"
+    (set -o pipefail; curl -fsSL https://opencode.ai/install | bash)
+    if [[ -x "$HOME/.opencode/bin/opencode" ]]; then
+        export PATH="$HOME/.opencode/bin:$PATH"
+        touch "$SHELL_RC"
+        if ! grep -Fqx 'export PATH="$HOME/.opencode/bin:$PATH"' "$SHELL_RC" 2>/dev/null; then
+            printf '\nexport PATH="$HOME/.opencode/bin:$PATH"\n' >> "$SHELL_RC"
+        fi
     fi
-    warn "OpenCode must be installed manually. See: https://opencode.ai/docs"
+    hash -r
+    if command -v opencode &>/dev/null; then
+        info "OpenCode installed: $(opencode --version)"
+    else
+        warn "OpenCode install completed, but command not available in current shell yet."
+        warn "Run: source $SHELL_RC"
+        warn "Then verify: opencode --version"
+    fi
 }
 
 install_gemini_cli() {
@@ -170,9 +176,17 @@ print_summary() {
     echo "    1. Reload shell:   source $SHELL_RC"
     echo "    2. Activate env:   conda activate bio2AI-course"
     echo "    3. Start your AI CLI:"
-    echo "       - OpenCode:    opencode auth login && opencode"
-    echo "       - Gemini CLI:  gemini"
-    echo "       - Claude Code: claude"
+    if [[ "${SELECTED_CLI:-}" == "opencode" ]]; then
+        echo "       - OpenCode:    opencode auth login && opencode"
+    elif [[ "${SELECTED_CLI:-}" == "gemini" ]]; then
+        echo "       - Gemini CLI:  gemini"
+    elif [[ "${SELECTED_CLI:-}" == "claude" ]]; then
+        echo "       - Claude Code: claude"
+    else
+        echo "       - OpenCode:    opencode auth login && opencode"
+        echo "       - Gemini CLI:  gemini"
+        echo "       - Claude Code: claude"
+    fi
     echo "    4. Try a prompt:  Create a hello world Python script"
     echo "  Course: https://github.com/moire90/bio2AI"
     echo "============================================="
