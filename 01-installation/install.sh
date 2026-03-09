@@ -87,25 +87,60 @@ install_node() {
     info "Node.js installed: $(node -v)"
 }
 
-install_bun() {
-    if command -v bun &>/dev/null; then info "Bun already installed: $(bun --version)"; return; fi
-    step "Installing Bun..."
-    curl -fsSL https://bun.sh/install | bash
-    source "$SHELL_RC" 2>/dev/null || true
-    info "Bun installed"
+choose_ai_cli() {
+    step "Choose your AI coding assistant..."
+    echo ""
+    echo "  1) OpenCode  — Multi-model (Claude, OpenAI, Gemini). Free tier (MiniMax)."
+    echo "  2) Gemini CLI — Google Gemini models. Free with Google account."
+    echo "  3) Claude Code — Anthropic Claude models. Requires paid subscription."
+    echo ""
+    read -rp "  Enter choice (1/2/3): " cli_choice
+    case "$cli_choice" in
+        1) install_opencode ;;
+        2) install_gemini_cli ;;
+        3) install_claude_code ;;
+        *) warn "Invalid choice. You can install manually later. See: 01-installation/README.md" ;;
+    esac
 }
 
 install_opencode() {
-    if command -v opencode &>/dev/null; then info "OpenCode already installed: $(opencode --version)"; return; fi
     step "Installing OpenCode..."
+    if command -v opencode &>/dev/null; then info "OpenCode already installed: $(opencode --version)"; return; fi
+    # Install Bun (prerequisite)
+    if ! command -v bun &>/dev/null; then
+        step "Installing Bun (prerequisite for OpenCode)..."
+        curl -fsSL https://bun.sh/install | bash
+        source "$SHELL_RC" 2>/dev/null || true
+        info "Bun installed"
+    else
+        info "Bun already installed: $(bun --version)"
+    fi
     warn "OpenCode must be installed manually. See: https://opencode.ai/docs"
 }
 
+install_gemini_cli() {
+    step "Installing Gemini CLI..."
+    if command -v gemini &>/dev/null; then info "Gemini CLI already installed"; return; fi
+    if ! command -v node &>/dev/null; then fail "Node.js is required for Gemini CLI. Install Node.js first."; fi
+    local v; v=$(node -v | sed 's/v//' | cut -d. -f1)
+    if [[ "$v" -lt 18 ]]; then fail "Node.js v18+ required for Gemini CLI. Current: $(node -v)"; fi
+    npm install -g @google/gemini-cli
+    info "Gemini CLI installed. Run 'gemini' to authenticate with your Google account."
+}
+
+install_claude_code() {
+    step "Installing Claude Code..."
+    if command -v claude &>/dev/null; then info "Claude Code already installed: $(claude --version 2>/dev/null || echo 'installed')"; return; fi
+    curl -fsSL https://claude.ai/install.sh | bash
+    info "Claude Code installed. Run 'claude' to authenticate with your Anthropic account."
+    warn "Requires Claude Pro ($20/mo), Max, Teams, or Enterprise subscription."
+}
+
 install_omo() {
-    if ! command -v opencode &>/dev/null; then warn "Skipping OmO — OpenCode not found."; return; fi
-    step "Oh My OpenCode (optional, for advanced users)..."
+    if ! command -v opencode &>/dev/null; then info "Skipping OmO — OpenCode not installed (only for OpenCode users)."; return; fi
+    step "Oh My OpenCode (optional, for advanced OpenCode users)..."
     echo ""
-    echo "  OmO adds multi-agent orchestration features."
+    echo "  OmO adds multi-agent orchestration features to OpenCode."
     echo "  Recommended after you are comfortable with OpenCode basics."
     echo ""
     read -rp "  Install OmO now? (y/n): " install_omo
@@ -134,9 +169,11 @@ print_summary() {
     echo "  Next steps:"
     echo "    1. Reload shell:   source $SHELL_RC"
     echo "    2. Activate env:   conda activate bio2AI-course"
-    echo "    3. Authenticate:   opencode auth login"
-    echo "    4. Start coding:   opencode"
-    echo "    5. Try:            opencode, then type a prompt like: Create a hello world Python script"
+    echo "    3. Start your AI CLI:"
+    echo "       - OpenCode:    opencode auth login && opencode"
+    echo "       - Gemini CLI:  gemini"
+    echo "       - Claude Code: claude"
+    echo "    4. Try a prompt:  Create a hello world Python script"
     echo "  Course: https://github.com/moire90/bio2AI"
     echo "============================================="
 }
@@ -152,8 +189,7 @@ main() {
     install_miniconda
     create_conda_env
     install_node
-    install_bun
-    install_opencode
+    choose_ai_cli
     install_omo
     print_summary
 }
