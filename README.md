@@ -1,6 +1,6 @@
 # bio2AI
 
-**From Biology to AI** — A hands-on bioinformatics course for medical students.
+**From Biology to AI** — A hands-on bioinformatics course for medical students, biologists or clinicians with little or no coding background.
 
 Learn to set up an AI-powered coding environment, build NGS analysis pipelines with AI agent assistance, and apply machine learning to genomic data. Choose your AI coding assistant: **OpenCode**, **Gemini CLI**, or **Claude Code**.
 
